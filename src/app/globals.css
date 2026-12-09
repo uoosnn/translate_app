@@ -1,13 +1,17 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
 :root {
+  color-scheme: light;
+}
+
+.dark {
   color-scheme: dark;
 }
 
 html,
 body {
-  background-color: #0f172a;
-  color: #f8fafc;
   font-family: -apple-system, BlinkMacSystemFont, "Pretendard", "Apple SD Gothic Neo",
     "Hiragino Sans", "Noto Sans JP", "Noto Sans KR", sans-serif;
   -webkit-tap-highlight-color: transparent;
@@ -22,10 +26,14 @@ ruby {
 
 ruby rt {
   font-size: 0.46em;
-  color: #94a3b8;
+  color: #64748b;
   font-weight: 500;
   letter-spacing: 0.02em;
   user-select: none;
+}
+
+.dark ruby rt {
+  color: #94a3b8;
 }
 
 .ruby-hidden ruby rt {

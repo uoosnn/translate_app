@@ -2,6 +2,8 @@
   "name": "my-jp-anki",
   "version": "0.1.0",
   "private": true,
+  "author": "uoosnn <uoosnn@gmail.com>",
+  "license": "UNLICENSED",
   "scripts": {
     "dev": "next dev",
     "build": "next build",

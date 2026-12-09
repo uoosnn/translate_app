@@ -33,28 +33,28 @@ const RATING_BUTTONS: Array<{
     label: "다시",
     keyHint: "1",
     className:
-      "border-rose-500/30 bg-rose-500/15 text-rose-300 hover:bg-rose-500/25",
+      "border-rose-500/30 bg-rose-500/10 text-rose-600 hover:bg-rose-500/20 dark:bg-rose-500/15 dark:text-rose-300 dark:hover:bg-rose-500/25",
   },
   {
     rating: 2,
     label: "어려움",
     keyHint: "2",
     className:
-      "border-amber-500/30 bg-amber-500/15 text-amber-300 hover:bg-amber-500/25",
+      "border-amber-500/30 bg-amber-500/10 text-amber-700 hover:bg-amber-500/20 dark:bg-amber-500/15 dark:text-amber-300 dark:hover:bg-amber-500/25",
   },
   {
     rating: 3,
     label: "좋음",
     keyHint: "3",
     className:
-      "border-emerald-500/30 bg-emerald-500/15 text-emerald-300 hover:bg-emerald-500/25",
+      "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:bg-emerald-500/15 dark:text-emerald-300 dark:hover:bg-emerald-500/25",
   },
   {
     rating: 4,
     label: "쉬움",
     keyHint: "4",
     className:
-      "border-sky-500/30 bg-sky-500/15 text-sky-300 hover:bg-sky-500/25",
+      "border-sky-500/30 bg-sky-500/10 text-sky-700 hover:bg-sky-500/20 dark:bg-sky-500/15 dark:text-sky-300 dark:hover:bg-sky-500/25",
   },
 ];
 
@@ -121,7 +121,6 @@ export default function StudyPage() {
 
         setQueue((prev) => {
           const [, ...rest] = prev;
-          // If rated "Again", re-insert at the end of current session queue (Anki behavior)
           if (rating === 1) {
             return [...rest, { ...data.card, previews: currentCard.previews }];
           }
@@ -165,7 +164,6 @@ export default function StudyPage() {
     }
   }
 
-  // Keyboard shortcuts for desktop users
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (
@@ -195,8 +193,8 @@ export default function StudyPage() {
 
   if (loading) {
     return (
-      <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-3 text-slate-400">
-        <Loader2 className="h-7 w-7 animate-spin text-rose-400" />
+      <div className="flex min-h-[70dvh] flex-col items-center justify-center gap-3 text-slate-500 dark:text-slate-400">
+        <Loader2 className="h-7 w-7 animate-spin text-rose-500 dark:text-rose-400" />
         <p className="text-sm">오늘의 복습 카드를 불러오는 중...</p>
       </div>
     );
@@ -205,13 +203,13 @@ export default function StudyPage() {
   if (!currentCard) {
     return (
       <div className="flex min-h-[72dvh] flex-col items-center justify-center text-center">
-        <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-500/15 text-emerald-400">
+        <div className="flex h-16 w-16 items-center justify-center rounded-3xl bg-emerald-500/15 text-emerald-600 dark:text-emerald-400">
           <CheckCircle2 className="h-9 w-9" />
         </div>
-        <h1 className="mt-5 text-2xl font-extrabold text-white">
+        <h1 className="mt-5 text-2xl font-extrabold text-slate-900 dark:text-white">
           오늘의 복습 완료!
         </h1>
-        <p className="mt-2 max-w-xs text-sm text-slate-400">
+        <p className="mt-2 max-w-xs text-sm text-slate-500 dark:text-slate-400">
           {completedCount > 0
             ? `이번 세션에서 ${completedCount}장의 카드를 복습했습니다. 망각 곡선에 맞춰 다음 복습 일정이 계산되었어요.`
             : "지금 복습할 카드가 없습니다. 텔레그램으로 새 단어를 보내면 자동으로 여기에 올라옵니다."}
@@ -221,7 +219,7 @@ export default function StudyPage() {
           <button
             type="button"
             onClick={() => void loadQueue()}
-            className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-700 bg-slate-900 px-4 py-2.5 text-xs font-semibold text-slate-200 hover:bg-slate-800"
+            className="inline-flex items-center gap-1.5 rounded-2xl border border-slate-200 bg-white px-4 py-2.5 text-xs font-semibold text-slate-700 hover:bg-slate-100 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
           >
             <RefreshCw className="h-3.5 w-3.5" />
             새 카드 확인
@@ -248,15 +246,15 @@ export default function StudyPage() {
     <div className="flex min-h-[calc(100dvh-7.5rem)] flex-col justify-between gap-4">
       {/* Progress Header */}
       <div className="space-y-2">
-        <div className="flex items-center justify-between text-xs text-slate-400">
-          <span className="font-semibold text-slate-200">
+        <div className="flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+          <span className="font-semibold text-slate-800 dark:text-slate-200">
             남은 카드 {queue.length}장
           </span>
           <span>
             {completedCount} / {initialCount} 완료
           </span>
         </div>
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+        <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
           <div
             className="h-full rounded-full bg-gradient-to-r from-rose-500 to-sky-400 transition-all duration-300"
             style={{ width: `${progressPct}%` }}
@@ -265,7 +263,7 @@ export default function StudyPage() {
       </div>
 
       {error && (
-        <p className="rounded-xl bg-rose-500/15 px-3 py-2 text-xs text-rose-300">
+        <p className="rounded-xl bg-rose-500/15 px-3 py-2 text-xs text-rose-600 dark:text-rose-300">
           {error}
         </p>
       )}
@@ -275,7 +273,7 @@ export default function StudyPage() {
         onClick={() => {
           if (!flipped) setFlipped(true);
         }}
-        className={`flex flex-1 flex-col justify-between rounded-3xl border border-slate-800 bg-slate-900/90 p-6 shadow-2xl transition ${
+        className={`flex flex-1 flex-col justify-between rounded-3xl border border-slate-200 bg-white p-6 shadow-xl shadow-slate-900/5 transition dark:border-slate-800 dark:bg-slate-900/90 dark:shadow-2xl ${
           !flipped ? "cursor-pointer active:scale-[0.995]" : ""
         }`}
       >
@@ -285,10 +283,10 @@ export default function StudyPage() {
             <span
               className={`rounded-lg px-2 py-0.5 text-[11px] font-semibold ${
                 currentCard.state === 0
-                  ? "bg-sky-500/15 text-sky-300"
+                  ? "bg-sky-500/15 text-sky-600 dark:text-sky-300"
                   : currentCard.state === 2
-                    ? "bg-emerald-500/15 text-emerald-300"
-                    : "bg-amber-500/15 text-amber-300"
+                    ? "bg-emerald-500/15 text-emerald-700 dark:text-emerald-300"
+                    : "bg-amber-500/15 text-amber-700 dark:text-amber-300"
               }`}
             >
               {currentCard.state === 0
@@ -298,7 +296,7 @@ export default function StudyPage() {
                   : "LEARNING"}
             </span>
             {currentCard.pos && (
-              <span className="rounded-lg bg-slate-800 px-2 py-0.5 text-[11px] text-slate-400">
+              <span className="rounded-lg bg-slate-100 px-2 py-0.5 text-[11px] text-slate-500 dark:bg-slate-800 dark:text-slate-400">
                 {currentCard.pos}
               </span>
             )}
@@ -312,7 +310,7 @@ export default function StudyPage() {
               <button
                 type="button"
                 onClick={() => setShowFrontFurigana((v) => !v)}
-                className="inline-flex items-center gap-1 rounded-xl bg-slate-800 px-2.5 py-1.5 text-[11px] font-medium text-slate-300 hover:bg-slate-700"
+                className="inline-flex items-center gap-1 rounded-xl bg-slate-100 px-2.5 py-1.5 text-[11px] font-medium text-slate-600 hover:bg-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700"
               >
                 {showFrontFurigana ? (
                   <>
@@ -331,7 +329,7 @@ export default function StudyPage() {
               type="button"
               onClick={() => speakJapanese(currentCard.word, settings.ttsRate)}
               aria-label="단어 발음 듣기"
-              className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-800 text-slate-300 hover:bg-slate-700 hover:text-white"
+              className="flex h-8 w-8 items-center justify-center rounded-xl bg-slate-100 text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:bg-slate-800 dark:text-slate-300 dark:hover:bg-slate-700 dark:hover:text-white"
             >
               <Volume2 className="h-4 w-4" />
             </button>
@@ -343,11 +341,11 @@ export default function StudyPage() {
           {!flipped ? (
             isKoToJa ? (
               <div className="space-y-3">
-                <p className="text-2xl font-bold leading-snug text-white">
+                <p className="text-2xl font-bold leading-snug text-slate-900 dark:text-white">
                   {currentCard.meaning_ko}
                 </p>
                 {currentCard.user_context && (
-                  <p className="text-xs text-amber-300/80">
+                  <p className="text-xs text-amber-600 dark:text-amber-300/80">
                     📌 {currentCard.user_context}
                   </p>
                 )}
@@ -357,7 +355,7 @@ export default function StudyPage() {
                 className={showFrontFurigana ? "ruby-visible" : "ruby-hidden"}
               >
                 <div
-                  className="text-4xl font-extrabold leading-relaxed tracking-wide text-white"
+                  className="text-4xl font-extrabold leading-relaxed tracking-wide text-slate-900 dark:text-white"
                   dangerouslySetInnerHTML={{ __html: currentCard.ruby_html }}
                 />
               </div>
@@ -367,23 +365,23 @@ export default function StudyPage() {
               {/* Revealed Word + Meaning */}
               <div className="text-center">
                 <div
-                  className="ruby-visible text-4xl font-extrabold leading-relaxed text-white"
+                  className="ruby-visible text-4xl font-extrabold leading-relaxed text-slate-900 dark:text-white"
                   dangerouslySetInnerHTML={{ __html: currentCard.ruby_html }}
                 />
-                <p className="mt-1 text-sm text-slate-400">
+                <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                   {currentCard.reading}
                 </p>
-                <p className="mt-3 text-xl font-bold text-rose-300">
+                <p className="mt-3 text-xl font-bold text-rose-600 dark:text-rose-300">
                   {currentCard.meaning_ko}
                 </p>
               </div>
 
               {/* Example Sentence */}
               {currentCard.example_ja && (
-                <div className="rounded-2xl border border-slate-800 bg-slate-950/70 p-4">
+                <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-950/70">
                   <div className="flex items-start justify-between gap-2">
                     <div
-                      className="ruby-visible text-base font-medium leading-loose text-slate-100"
+                      className="ruby-visible text-base font-medium leading-loose text-slate-900 dark:text-slate-100"
                       dangerouslySetInnerHTML={{
                         __html:
                           currentCard.example_ruby_html ||
@@ -400,7 +398,7 @@ export default function StudyPage() {
                           )
                         }
                         aria-label="예문 발음 듣기"
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white"
+                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-white"
                       >
                         <Volume2 className="h-4 w-4" />
                       </button>
@@ -410,7 +408,7 @@ export default function StudyPage() {
                         onClick={() => void handleRegenerateExample()}
                         aria-label="새 예문 생성"
                         title="AI로 새 예문 생성"
-                        className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-sky-300 disabled:opacity-50"
+                        className="rounded-lg p-1.5 text-slate-500 hover:bg-slate-200 hover:text-sky-600 disabled:opacity-50 dark:text-slate-400 dark:hover:bg-slate-800 dark:hover:text-sky-300"
                       >
                         <RotateCcw
                           className={`h-4 w-4 ${regenerating ? "animate-spin" : ""}`}
@@ -419,7 +417,7 @@ export default function StudyPage() {
                     </div>
                   </div>
                   {currentCard.example_ko && (
-                    <p className="mt-1.5 text-sm text-slate-400">
+                    <p className="mt-1.5 text-sm text-slate-500 dark:text-slate-400">
                       {currentCard.example_ko}
                     </p>
                   )}
@@ -428,15 +426,15 @@ export default function StudyPage() {
 
               {/* Nuance & User Context */}
               {(currentCard.nuance_note || currentCard.user_context) && (
-                <div className="space-y-2 rounded-2xl bg-slate-800/40 p-3.5 text-xs leading-relaxed">
+                <div className="space-y-2 rounded-2xl bg-slate-100/80 p-3.5 text-xs leading-relaxed dark:bg-slate-800/40">
                   {currentCard.nuance_note && (
-                    <p className="text-slate-300">
-                      <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-sky-400" />
+                    <p className="text-slate-700 dark:text-slate-300">
+                      <Sparkles className="mr-1.5 inline h-3.5 w-3.5 text-sky-500 dark:text-sky-400" />
                       {currentCard.nuance_note}
                     </p>
                   )}
                   {currentCard.user_context && (
-                    <p className="text-amber-300">
+                    <p className="text-amber-700 dark:text-amber-300">
                       📌 내 메모: {currentCard.user_context}
                     </p>
                   )}
@@ -448,7 +446,7 @@ export default function StudyPage() {
 
         {/* Bottom Hint inside card */}
         {!flipped && (
-          <p className="text-center text-xs text-slate-500">
+          <p className="text-center text-xs text-slate-400 dark:text-slate-500">
             카드를 탭하거나 Space 키를 눌러 정답 확인
           </p>
         )}
@@ -459,7 +457,7 @@ export default function StudyPage() {
         <button
           type="button"
           onClick={() => setFlipped(true)}
-          className="w-full rounded-2xl bg-slate-100 py-4 text-sm font-bold text-slate-950 transition hover:bg-white active:scale-[0.99]"
+          className="w-full rounded-2xl bg-slate-900 py-4 text-sm font-bold text-white transition hover:bg-slate-800 active:scale-[0.99] dark:bg-slate-100 dark:text-slate-950 dark:hover:bg-white"
         >
           정답 보기
         </button>

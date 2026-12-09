@@ -49,8 +49,8 @@ export function PinGate({ children }: { children: ReactNode }) {
 
   if (checking) {
     return (
-      <div className="flex min-h-dvh items-center justify-center bg-slate-950">
-        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-700 border-t-rose-400" />
+      <div className="flex min-h-dvh items-center justify-center bg-slate-50 dark:bg-slate-950">
+        <div className="h-8 w-8 animate-spin rounded-full border-2 border-slate-300 border-t-rose-500 dark:border-slate-700 dark:border-t-rose-400" />
       </div>
     );
   }
@@ -60,18 +60,18 @@ export function PinGate({ children }: { children: ReactNode }) {
   }
 
   return (
-    <div className="flex min-h-dvh items-center justify-center bg-slate-950 px-6">
+    <div className="flex min-h-dvh items-center justify-center bg-slate-50 px-6 dark:bg-slate-950">
       <form
         onSubmit={handleSubmit}
-        className="w-full max-w-xs rounded-3xl border border-slate-800 bg-slate-900 p-6 shadow-2xl"
+        className="w-full max-w-xs rounded-3xl border border-slate-200 bg-white p-6 shadow-xl dark:border-slate-800 dark:bg-slate-900 dark:shadow-2xl"
       >
-        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-400">
+        <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-500/15 text-rose-500 dark:text-rose-400">
           <Lock className="h-6 w-6" />
         </div>
-        <h1 className="text-center text-lg font-bold text-white">
+        <h1 className="text-center text-lg font-bold text-slate-900 dark:text-white">
           일상 일본어 단어장
         </h1>
-        <p className="mt-1 text-center text-xs text-slate-400">
+        <p className="mt-1 text-center text-xs text-slate-500 dark:text-slate-400">
           접속 PIN을 입력해 주세요
         </p>
 
@@ -82,11 +82,13 @@ export function PinGate({ children }: { children: ReactNode }) {
           value={pin}
           onChange={(e) => setPin(e.target.value)}
           placeholder="PIN 입력"
-          className="mt-5 w-full rounded-xl border border-slate-700 bg-slate-950 px-4 py-3 text-center text-lg tracking-[0.35em] text-white outline-none focus:border-rose-400"
+          className="mt-5 w-full rounded-xl border border-slate-300 bg-slate-50 px-4 py-3 text-center text-lg tracking-[0.35em] text-slate-900 outline-none focus:border-rose-400 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
         />
 
         {error && (
-          <p className="mt-2 text-center text-xs text-rose-400">{error}</p>
+          <p className="mt-2 text-center text-xs text-rose-500 dark:text-rose-400">
+            {error}
+          </p>
         )}
 
         <button
