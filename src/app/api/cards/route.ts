@@ -3,6 +3,7 @@ import { isAuthenticated } from "@/lib/auth";
 import { getSupabaseServer } from "@/lib/supabase";
 import { generateCardsFromInput } from "@/lib/gemini";
 import { insertCandidateCard } from "@/lib/card-service";
+import { getErrorMessage } from "@/lib/error-utils";
 
 export const dynamic = "force-dynamic";
 
@@ -45,7 +46,7 @@ export async function GET(req: NextRequest) {
   } catch (err) {
     console.error("[GET /api/cards]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "카드 목록을 불러오지 못했습니다." },
+      { error: getErrorMessage(err, "카드 목록을 불러오지 못했습니다.") },
       { status: 500 }
     );
   }
@@ -120,7 +121,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[POST /api/cards]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "카드 생성 실패" },
+      { error: getErrorMessage(err, "카드 생성 실패") },
       { status: 500 }
     );
   }

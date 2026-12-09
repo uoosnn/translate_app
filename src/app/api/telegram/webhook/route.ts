@@ -16,6 +16,7 @@ import {
   sendChatAction,
   sendMessage,
 } from "@/lib/telegram";
+import { getErrorMessage } from "@/lib/error-utils";
 import type {
   CardRecord,
   GeneratedCandidate,
@@ -435,10 +436,10 @@ export async function POST(req: NextRequest) {
     const chatId =
       update.message?.chat.id ?? update.callback_query?.message?.chat.id;
     if (chatId) {
-      const msg = err instanceof Error ? err.message : "알 수 없는 오류";
+      const msg = getErrorMessage(err, "알 수 없는 오류");
       await sendMessage(
         chatId,
-        `⚠️ 처리 중 오류가 발생했습니다.\n<code>${escapeHtml(msg.slice(0, 200))}</code>`
+        `⚠️ 처리 중 오류가 발생했습니다.\n<code>${escapeHtml(msg.slice(0, 250))}</code>`
       ).catch(() => undefined);
     }
   }

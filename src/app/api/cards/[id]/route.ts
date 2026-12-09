@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
 import { getSupabaseServer } from "@/lib/supabase";
 import { regenerateExampleForCard } from "@/lib/gemini";
+import { getErrorMessage } from "@/lib/error-utils";
 import type { CardRecord } from "@/types/card";
 
 export const dynamic = "force-dynamic";
@@ -100,7 +101,7 @@ export async function PATCH(
   } catch (err) {
     console.error("[PATCH /api/cards/[id]]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "카드 수정 실패" },
+      { error: getErrorMessage(err, "카드 수정 실패") },
       { status: 500 }
     );
   }
@@ -123,7 +124,7 @@ export async function DELETE(
   } catch (err) {
     console.error("[DELETE /api/cards/[id]]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "카드 삭제 실패" },
+      { error: getErrorMessage(err, "카드 삭제 실패") },
       { status: 500 }
     );
   }

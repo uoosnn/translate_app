@@ -97,11 +97,17 @@ create trigger trg_cards_updated_at
 
 -- ============================================================
 -- [보안 권장 사항]
--- SUPABASE_SERVICE_ROLE_KEY(Secret key)를 .env / Vercel에 설정한 뒤
--- 아래 주석을 해제해 실행하면 브라우저에서 직접 DB 접근을 차단할 수 있습니다.
--- (모든 DB 접근은 Next.js 서버 API를 통해서만 이루어집니다.)
+-- 1) 권장: Supabase Dashboard -> Project Settings -> API Keys에서
+--    Secret key(sb_secret_...)를 복사해 Vercel의 SUPABASE_SERVICE_ROLE_KEY에
+--    설정하면 아래 RLS를 켜도 서버 API는 정상 작동하고 외부 직접 접근은 차단됩니다.
 --
 -- alter table public.cards enable row level security;
 -- alter table public.review_logs enable row level security;
 -- alter table public.pending_drafts enable row level security;
+--
+-- 2) 만약 Publishable key(sb_publishable_...)만으로 빠르게 테스트할 때
+--    "permission denied for table cards" 오류가 나면 아래 2줄을 실행하세요:
+--
+-- grant usage on schema public to anon, authenticated;
+-- grant all on table public.cards, public.review_logs, public.pending_drafts to anon, authenticated;
 -- ============================================================

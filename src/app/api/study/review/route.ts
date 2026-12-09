@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from "next/server";
 import { isAuthenticated } from "@/lib/auth";
 import { getSupabaseServer } from "@/lib/supabase";
 import { scheduleReview } from "@/lib/fsrs";
+import { getErrorMessage } from "@/lib/error-utils";
 import type { CardRecord, RatingNumber } from "@/types/card";
 
 export const dynamic = "force-dynamic";
@@ -63,7 +64,7 @@ export async function POST(req: NextRequest) {
   } catch (err) {
     console.error("[POST /api/study/review]", err);
     return NextResponse.json(
-      { error: err instanceof Error ? err.message : "복습 저장 실패" },
+      { error: getErrorMessage(err, "복습 저장 실패") },
       { status: 500 }
     );
   }
